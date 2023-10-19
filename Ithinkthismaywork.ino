@@ -101,5 +101,4 @@ void loop() {
 
   delay(interval);
 
-  // Here you can add other functionalities that you might need to run in the loop.
 }
