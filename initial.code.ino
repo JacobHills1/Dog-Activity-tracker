@@ -4,23 +4,27 @@
 #include <Hash.h>
 #include <ESPAsyncTCP.h>
 #include <ESPAsyncWebServer.h>
+#include <Wire.h>
+#include <Adafruit_GFX.h>
+#include <Adafruit_SSD1306.h>
+#include <MPU6050_light.h>
 //#include <Adafruit_Sensor.h>
 #include <DHT.h>
 
-const char* ssid     = "ESP8266-Access-Point";
+const char* ssid     = "Activity Tracker";
 const char* password = "123456789";
 
-#define DHTPIN 5     // Digital pin connected to the DHT sensor
+//#define DHTPIN 5     // Digital pin connected to the DHT sensor
 
 // Uncomment the type of sensor in use:
 //#define DHTTYPE    DHT11     // DHT 11
-#define DHTTYPE    DHT22     // DHT 22 (AM2302)
+//#define DHTTYPE    DHT22     // DHT 22 (AM2302)
 //#define DHTTYPE    DHT21     // DHT 21 (AM2301)
 
-DHT dht(DHTPIN, DHTTYPE);
+//DHT dht(DHTPIN, DHTTYPE);
 
 // current temperature & humidity, updated in loop()
-float t = 0.0;
+float Distance = 0.0;
 float h = 0.0;
 
 // Create AsyncWebServer object on port 80
@@ -93,25 +97,36 @@ setInterval(function ( ) {
 </html>)rawliteral";
 
 // Replaces placeholder with DHT values
-String processor(const String& var){
+//String processor(const String& var){
   //Serial.println(var);
-  if(var == "TEMPERATURE"){
-    return String(t);
-  }
-  else if(var == "HUMIDITY"){
-    return String(h);
-  }
-  return String();
-}
+  //if(var == "TEMPERATURE"){
+    //return String(t);
+  //}
+  //else if(var == "HUMIDITY"){
+    //return String(h);
+  //}
+  //return String();
+//}
 
 void setup(){
   // Serial port for debugging purposes
+   Serial.begin(115200);                           // Ensure serial monitor set to this value also    
+  if(!display.begin(SSD1306_SWITCHCAPVCC, 0x3C))  // Address 0x3C for most of these displays, if doesn't work try 0x3D 
+  { 
+    Serial.println(F("SSD1306 allocation failed"));
+    for(;;);                                      // Don't proceed, loop forever
+  }                         
+  Wire.begin();
+  mpu.begin();        
+  mpu.calcGyroOffsets();                          // This does the calibration
+       
+}
   Serial.begin(115200);
   dht.begin();
   
   Serial.print("Setting AP (Access Point)…");
   // Remove the password parameter, if you want the AP (Access Point) to be open
-  WiFi.softAP(ssid, password);
+  WiFi.softAP(ssid, );
 
   IPAddress IP = WiFi.softAPIP();
   Serial.print("AP IP address: ");
