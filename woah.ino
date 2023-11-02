@@ -15,10 +15,28 @@
 const char *ssid = APSSID;
 const char *password = APPSK;
 int myTime = millis();
-int distanceTravelled;
-int ahalf;
-int aone;
-int riemann; 
+float distanceTravelledx;
+float ahalfx;
+float aonex;
+float ariemannx; 
+float vhalfx;
+float vonex;
+float vriemannx; 
+float distanceTravelledy;
+float ahalfy;
+float aoney;
+float ariemanny; 
+float vhalfy;
+float voney;
+float vriemanny; 
+float distanceTravelledz;
+float ahalfz;
+float aonez;
+float ariemannz; 
+float vhalfz;
+float vonez;
+float vriemannz; 
+int sampleinterval = 500;
 ESP8266WebServer server(80);
 Adafruit_MPU6050 mpu;
 
@@ -133,13 +151,15 @@ void loop() {
    sensors_event_t a, g, temp;
   mpu.getEvent(&a, &g, &temp);
 ahalf = a.acceleration.x; 
-  riemann = aone-ahalf;
+vhalf = vriemann;
+  ariemann = abs(ahalf+aone)*.27;
+  vriemann = abs(vonw+vhalf)*.27
 
   /* Print out the values */
   Serial.print("Velocity X: ");
-  Serial.print(.25*riemann);
+  Serial.print(ariemann);
   Serial.print(", Y: ");
-  Serial.print(a.acceleration.y);
+  Serial.print(-a.acceleration.y);
   Serial.print(", Z: ");
   Serial.print(a.acceleration.z);
   Serial.println(" m/s^2");
@@ -158,11 +178,11 @@ ahalf = a.acceleration.x;
   //Serial.print(g.gyro.z);
   //Serial.println(" rad/s");
 
-  Serial.println("woah");
+  Serial.println("");
 
   Serial.println("");
-  delay(500);
-
+  delay(sampleinterval);
+  vone = ariemann;
   aone = a.acceleration.x;
 // Basic demo for accelerometer readings from Adafruit MPU6050
 
