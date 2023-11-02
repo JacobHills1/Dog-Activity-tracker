@@ -150,24 +150,32 @@ void loop() {
   server.handleClient();
    sensors_event_t a, g, temp;
   mpu.getEvent(&a, &g, &temp);
-ahalf = a.acceleration.x; 
-vhalf = vriemann;
-  ariemann = abs(ahalf+aone)*.27;
-  vriemann = abs(vonw+vhalf)*.27
-
+  ahalfx = a.acceleration.x; 
+  
+  ariemannx = abs(ahalfx+aonex)*.27;
+  vriemannx = abs(vonex+vhalfx)*.27;
+  vhalfx = vriemannx;
   /* Print out the values */
   Serial.print("Velocity X: ");
-  Serial.print(ariemann);
+  Serial.print(ariemannx);
   Serial.print(", Y: ");
-  Serial.print(-a.acceleration.y);
+  Serial.print(ariemanny);
   Serial.print(", Z: ");
-  Serial.print(a.acceleration.z);
+  Serial.print(ariemannz);
   Serial.println(" m/s^2");
 
    Serial.print("actual Acceleration X: ");
-  Serial.print(a.acceleration.x );
+  Serial.print(a.acceleration.x);
   Serial.print(", Y: ");
   Serial.print(a.acceleration.y);
+
+    Serial.print("Velocity y: ");
+  Serial.print(vriemannx);
+  Serial.print(", Y: ");
+  Serial.print(vriemanny);
+  Serial.print(", Z: ");
+  Serial.print(vriemannz);
+  Serial.println(" m/s^2");
 
 
   //Serial.print("Rotation X: ");
@@ -182,8 +190,8 @@ vhalf = vriemann;
 
   Serial.println("");
   delay(sampleinterval);
-  vone = ariemann;
-  aone = a.acceleration.x;
+  vonex = ariemannx;
+  aonex = a.acceleration.x;
 // Basic demo for accelerometer readings from Adafruit MPU6050
 
 // ESP32 Guide: https://RandomNerdTutorials.com/esp32-mpu-6050-accelerometer-gyroscope-arduino/
