@@ -4,7 +4,6 @@
 #include <Adafruit_MPU6050.h>
 #include <Adafruit_Sensor.h>
 #include <Wire.h>
-//#include <AlphaBetaInt.h>
 
 #ifndef APSSID
 #define APSSID "ESPap"
@@ -141,9 +140,6 @@ void setup() {
 
   Serial.println("");
   delay(100);
-
-  
-
 }
 
 void loop() {
@@ -163,9 +159,6 @@ void loop() {
   distanceTravelledz = vriemannz;
   distanceTravelledy = vriemanny;
   distanceTravelledx = vriemannx;
-
-
-
 
   vhalfx = vriemannx;
   vhalfz = vriemannz;
@@ -190,7 +183,7 @@ void loop() {
   Serial.print(vriemanny);
   Serial.print(", Z: ");
   Serial.print(vriemannz);
-  Serial.println(" m/s^2");
+  Serial.println(" m/s");
 
    Serial.print("displacement : ");
   Serial.print(distanceTravelledy);
@@ -198,8 +191,7 @@ void loop() {
   Serial.print(distanceTravelledx);
   Serial.print(", Z: ");
   Serial.print(distanceTravelledz);
-  Serial.println(" m/s^2");
-
+  Serial.println(" meters");
 
   //Serial.print("Rotation X: ");
   //Serial.print(g.gyro.x);
@@ -219,9 +211,4 @@ void loop() {
   aoney = a.acceleration.y;
   vonez = ariemannz;
   aonez = a.acceleration.z;
-// Basic demo for accelerometer readings from Adafruit MPU6050
-
-// ESP32 Guide: https://RandomNerdTutorials.com/esp32-mpu-6050-accelerometer-gyroscope-arduino/
-// ESP8266 Guide: https://RandomNerdTutorials.com/esp8266-nodemcu-mpu-6050-accelerometer-gyroscope-arduino/
-// Arduino Guide: https://RandomNerdTutorials.com/arduino-mpu-6050-accelerometer-gyroscope/
 }
