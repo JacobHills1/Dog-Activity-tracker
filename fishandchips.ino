@@ -14,6 +14,12 @@
 const char *ssid = APSSID;
 const char *password = APPSK;
 int myTime = millis();
+float oldangularvelocity;
+float newangluarvelocity;
+float halfx;
+float onex;
+float halfy;
+float oney;
 float distanceTravelledx;
 float ahalfx;
 float aonex;
