@@ -15,6 +15,9 @@ const char *ssid = APSSID;
 const char *password = APPSK;
 int myTime = millis();
 float distanceTravelledx;
+float TotaldistanceTravelledx;
+float TotaldistanceTravelledy;
+float TotaldistanceTravelledz;
 float ahalfx;
 float aonex;
 float ariemannx; 
@@ -193,6 +196,14 @@ void loop() {
   Serial.print(distanceTravelledz);
   Serial.println(" meters");
 
+   Serial.print(" total displacement : ");
+  Serial.print(TotaldistanceTravelledy);
+  Serial.print(", Y: ");
+  Serial.print(TotaldistanceTravelledx);
+  Serial.print(", Z: ");
+  Serial.print(TotaldistanceTravelledz);
+  Serial.println(" meters");
+
   //Serial.print("Rotation X: ");
   //Serial.print(g.gyro.x);
   //Serial.print(", Y: ");
@@ -211,4 +222,7 @@ void loop() {
   aoney = a.acceleration.y;
   vonez = ariemannz;
   aonez = a.acceleration.z;
+  TotaldistanceTravelledx += distanceTravelledx;
+  TotaldistanceTravelledy += distanceTravelledy;
+  TotaldistanceTravelledz += distanceTravelledz;
 }
