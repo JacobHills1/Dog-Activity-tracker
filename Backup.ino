@@ -217,10 +217,10 @@ void loop() {
 
 
  float accelerationWithoutGravity = a.acceleration.x - 9.81; // Assuming gravity is approximately 9.81 m/s^2
-  x = oldx + abs(0.5 * (accelerationWithoutGravity * cos(a.orientation.z*sampleinterval) * cos(a.orientation.x) -
-                    a.acceleration.x * cos(a.orientation.z) * cos(g.orientation.x)) * pow(sampleinterval, 2));
-  y = oldy + abs(0.5 * (accelerationWithoutGravity * cos(a.orientation.z) * cos(a.orientation.y) -
-                    a.acceleration.y * cos(a.orientation.z) * cos(g.orientation.y)) * pow(sampleinterval, 2));
+  x = oldx + abs(0.5 * (a.acceleration.x * cos(a.orientation.z * sampleinterval) * cos(a.orientation.x * sampleinterval) -
+                    a.acceleration.x * cos(a.orientation.z * sampleinterval) * cos(g.orientation.x * sampleinterval)) * pow(sampleinterval, 2));
+  y = oldy + abs(0.5 * (a.acceleration.y * cos(a.orientation.z * sampleinterval) * cos(a.orientation.y * sampleinterval) -
+                    a.acceleration.y * cos(a.orientation.z * sampleinterval) * cos(g.orientation.y * sampleinterval)) * pow(sampleinterval, 2));
   Serial.println("x: ");
   Serial.println(x);
   Serial.println("y: ");
