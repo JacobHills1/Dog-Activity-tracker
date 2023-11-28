@@ -57,7 +57,7 @@ Adafruit_MPU6050 mpu;
 */
 void handleRoot() {
   String html = "<h1>Connected</h1>";
-    html += "<p>final Distance Traveled: " + String(distance) + " meters</p>";
+    html += "<p>final Distance Traveled: " + String(std::distance) + " meters</p>";
 
 
   server.send(200, "text/html", html);
@@ -211,32 +211,27 @@ void loop() {
   //Serial.print(", Z: ");
   //Serial.print(TotaldistanceTravelledz);
   Serial.println(" meters");
+  
+  double accelerometerData[] = sqrt(pow(a.acceleration.x, 2), pow(a.acceleration.y, 2));
+  double timeStep = 0.5;
+  double distance = calculateDistance(accelerometerData, timeStep);
+  Serial.print("Distance traveled: ");
+  Serial.print(distance);
+  Serial.println(" meters");
+ 
+double calculateDistance(const double accelerations[], double timeStep) {
+  double distance = 0.0;
 
+  for (int i = 1; i < 5; ++i) {
+    // Using trapezoidal rule for numerical integration
+    distance += 0.5 * (accelerations[i - 1] + accelerations[i]) * timeStep;
+  }
 
- #include <iostream>
-#include <vector>
-double calculateDistance(const std::vector<double>& accelerations, double timeStep) {
-    double distance = 0.0;
-
-    for (size_t i = 1; i < accelerations.size(); ++i) {
-        distance += 0.5 * (accelerations[i - 1] + accelerations[i]) * timeStep;
-    }
-
-    return distance;
-}
-
-int main() {
-    
-    std::vector<double> accelerometerData = sqrt(pow(a.acceleration.x, 2) + pow(a.acceleration.y, 2));
-    double timeStep = 0.5; 
-    double distance = calculateDistance(accelerometerData, timeStep);
-    std::cout << "Distance traveled: " << distance << " meters" << std::endl;
-    return 0;
+  return distance;
 }
 
 
   Serial.println("");
-  0
 
   Serial.println("");
   delay(sampleinterval);
