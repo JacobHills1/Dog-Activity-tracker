@@ -57,16 +57,13 @@ Adafruit_MPU6050 mpu;
 */
 void handleRoot() {
   String html = "<h1>Connected</h1>";
-  html += "<p>Total Distance Traveled X: " + String(TotaldistanceTravelledx) + " meters</p>";
-  html += "<p>Total Distance Traveled Y: " + String(TotaldistanceTravelledy) + " meters</p>";
-    html += "<p>final Distance Traveled: " + String(finaldistance) + " meters</p>";
+    html += "<p>final Distance Traveled: " + String(distance) + " meters</p>";
 
 
   server.send(200, "text/html", html);
 }
 
 void setup() {
-  finaldistance = 0;
 
   
   delay(1000);
@@ -216,18 +213,30 @@ void loop() {
   Serial.println(" meters");
 
 
- float accelerationWithoutGravity = a.acceleration.x - 9.81; // Assuming gravity is approximately 9.81 m/s^2
-  x = oldx + abs(0.5 * (accelerationWithoutGravity * cos(a.orientation.z) * cos(a.orientation.x) -
-                    a.acceleration.x * cos(a.orientation.z) * cos(g.orientation.x)) * pow(sampleinterval, 2));
-  y = oldy + abs(0.5 * (accelerationWithoutGravity * cos(a.orientation.z) * cos(a.orientation.y) -
-                    a.acceleration.y * cos(a.orientation.z) * cos(g.orientation.y)) * pow(sampleinterval, 2));
-  Serial.println("x: ");
-  Serial.println(x);
-  Serial.println("y: ");
-  Serial.println(y);
-  finaldistance += sqrt(pow(distanceTravelledx, 2) + pow(distanceTravelledy, 2));
+ #include <iostream>
+#include <vector>
+double calculateDistance(const std::vector<double>& accelerations, double timeStep) {
+    double distance = 0.0;
+
+    for (size_t i = 1; i < accelerations.size(); ++i) {
+        distance += 0.5 * (accelerations[i - 1] + accelerations[i]) * timeStep;
+    }
+
+    return distance;
+}
+
+int main() {
+    
+    std::vector<double> accelerometerData = sqrt(pow(a.acceleration.x, 2) + pow(a.acceleration.y, 2));
+    double timeStep = 0.5; 
+    double distance = calculateDistance(accelerometerData, timeStep);
+    std::cout << "Distance traveled: " << distance << " meters" << std::endl;
+    return 0;
+}
+
 
   Serial.println("");
+  0
 
   Serial.println("");
   delay(sampleinterval);
