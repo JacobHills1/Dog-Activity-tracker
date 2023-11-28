@@ -47,7 +47,7 @@ float vhalfz;
 float vonez;
 float finaldistance; 
 float vriemannz; 
-int sampleinterval = 500;
+int sampleinterval = 200;
 ESP8266WebServer server(80);
 Adafruit_MPU6050 mpu;
 
@@ -215,17 +215,19 @@ void loop() {
   //Serial.print(TotaldistanceTravelledz);
   Serial.println(" meters");
 
-
  float accelerationWithoutGravity = a.acceleration.x - 9.81; // Assuming gravity is approximately 9.81 m/s^2
-  x = oldx + abs(0.5 * (a.acceleration.x * cos(a.orientation.z * sampleinterval) * cos(a.orientation.x * sampleinterval) -
-                    a.acceleration.x * cos(a.orientation.z * sampleinterval) * cos(g.orientation.x * sampleinterval)) * pow(sampleinterval, 2));
-  y = oldy + abs(0.5 * (a.acceleration.y * cos(a.orientation.z * sampleinterval) * cos(a.orientation.y * sampleinterval) -
-                    a.acceleration.y * cos(a.orientation.z * sampleinterval) * cos(g.orientation.y * sampleinterval)) * pow(sampleinterval, 2));
+  x = oldx + abs(0.5 * (a.acceleration.x * cos(a.orientation.z) * cos(a.orientation.x) -
+                    a.acceleration.x * cos(a.orientation.z) * cos(g.orientation.x * sampleinterval)) * pow(sampleinterval, 2));
+  y = oldy + abs(0.5 * (a.acceleration.y * cos(a.orientation.z) * cos(a.orientation.y) -
+                    a.acceleration.y * cos(a.orientation.z) * cos(g.orientation.y * sampleinterval)) * pow(sampleinterval, 2));
   Serial.println("x: ");
   Serial.println(x);
   Serial.println("y: ");
   Serial.println(y);
-  finaldistance += sqrt(pow(distanceTravelledx, 2) + pow(distanceTravelledy, 2));
+    float distanceOnInterval = sqrt(pow(distanceTravelledx, 2) + pow(distanceTravelledy, 2));
+  if (distanceOnInterval > 0.15 ) {
+    finaldistance += sqrt(pow(distanceTravelledx, 2) + pow(distanceTravelledy, 2));
+  }
 
   Serial.println("");
 
@@ -237,7 +239,13 @@ void loop() {
   aoney = a.acceleration.y;
   vonez = velocityz;
   aonez = a.acceleration.z;
+  if (distanceTravelledx > 0.15){ 
   TotaldistanceTravelledx += distanceTravelledx;
+  }
+  if (distanceTravelledy > 0.15){
   TotaldistanceTravelledy += distanceTravelledy;
-  TotaldistanceTravelledz += distanceTravelledz;
+  }
+ // TotaldistanceTravelledz += distanceTravelledz;
 }
+
+
