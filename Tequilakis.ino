@@ -51,6 +51,8 @@ float anglez;
 float fixedaccelx;
 float fixedaccely;
 float fixedaccelz;
+float totalanglex;
+float totalangley;
 int sampleinterval = 350;
 ESP8266WebServer server(80);
 Adafruit_MPU6050 mpu;
@@ -171,13 +173,13 @@ void loop() {
   mpu.getEvent(&a, &g, &temp);
   
   Serial.print("Rotation X: ");
-  Serial.print(g.gyro.x);
+  Serial.print(g.gyro.x-.02);
   Serial.print(", Y: ");
   Serial.print(g.gyro.y);
   Serial.print(", Z: ");
   Serial.print(g.gyro.z);
-  Serial.println(" rad/s");
-  ghalfx = g.gyro.x;
+  Serial.print(" rad/s");
+  ghalfx = g.gyro.x-.02;
   ghalfy = g.gyro.y;
   ghalfz = g.gyro.z;
 
@@ -185,23 +187,20 @@ void loop() {
   angley += (goney+ghalfy)*0.175;
   anglez += (gonez+ghalfz)*0.175;
 
-  gonex = g.gyro.x;
+  gonex = g.gyro.x-.02;
   goney = g.gyro.y;
   gonez = g.gyro.z;
-  Serial.print(g.gyro.x);
-  Serial.print(g.gyro.y);
-  Serial.print(g.gyro.z);
-  
+  Serial.println("");
   Serial.print("Angle X: ");
-  Serial.print(anglex);
+  Serial.print(totalanglex);
   Serial.print(", Y: ");
-  Serial.print(angley);
-  Serial.print(", Z: ");
-  Serial.print(anglez);
+  Serial.println(totalangley);
+  //Serial.print(", Z: ");
+  //Serial.print(anglez);
 
-  fixedaccelx = a.acceleration.x*cos(anglex);
-  fixedaccely = a.acceleration.y*cos(angley);
-  fixedaccelz = a.acceleration.z*cos(anglez);
+  fixedaccelx = a.acceleration.x*cos(totalanglex);
+  fixedaccely = a.acceleration.y*cos(totalangley);
+ // fixedaccelz = a.acceleration.z*cos(anglez);
   
   ahalfx = fixedaccelx; 
   ahalfy = fixedaccely; 
@@ -253,14 +252,15 @@ void loop() {
   Serial.print(TotaldistanceTravelledy);
   //Serial.print(", Z: ");
   //Serial.print(TotaldistanceTravelledz);
-  Serial.println(" meters");
+  Serial.print(" meters");
 
    float distanceOnInterval = sqrt(pow(distanceTravelledx, 2) + pow(distanceTravelledy, 2));
   if (distanceOnInterval > 0.07 ) {
     finaldistance += sqrt(pow(distanceTravelledx, 2) + pow(distanceTravelledy, 2));
   }
-
   Serial.println("");
+Serial.print("Overall distance:");
+  Serial.print(finaldistance);
 
   Serial.println("");
   delay(sampleinterval);
