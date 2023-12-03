@@ -195,12 +195,12 @@ void loop() {
   Serial.print(totalanglex);
   Serial.print(", Y: ");
   Serial.println(totalangley);
-  //Serial.print(", Z: ");
-  //Serial.print(anglez);
+  Serial.print(", Z: ");
+  Serial.print(anglez);
 
   fixedaccelx = a.acceleration.x*cos(totalanglex);
   fixedaccely = a.acceleration.y*cos(totalangley);
- // fixedaccelz = a.acceleration.z*cos(anglez);
+  fixedaccelz = a.acceleration.z*cos(anglez);
   
   ahalfx = fixedaccelx; 
   ahalfy = fixedaccely; 
