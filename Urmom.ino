@@ -53,7 +53,10 @@ float fixedaccely;
 float fixedaccelz;
 float totalanglex;
 float totalangley;
-int sampleinterval = 350;
+float Actvelocityx;
+float Actvelocityy;
+float Actvelocityz;
+int sampleinterval = 100;
 ESP8266WebServer server(80);
 Adafruit_MPU6050 mpu;
 
@@ -184,13 +187,13 @@ void loop() {
   ghalfz = g.gyro.z;
 
 if (((gonex+ghalfx)*0.175)>.02){
-  anglex += (gonex+ghalfx)*0.175;
+  anglex = (gonex+ghalfx)*0.175;
 }
 if (((goney+ghalfy)*0.175)>.02){
-  angley += (goney+ghalfy)*0.175;
+  angley = (goney+ghalfy)*0.175;
 }
 if (((gonez+ghalfz)*0.175)>.02){
-  anglez += (gonez+ghalfz)*0.175;
+  anglez = (gonez+ghalfz)*0.175;
 }
   gonex = g.gyro.x-.02;
   goney = g.gyro.y;
@@ -199,13 +202,13 @@ if (((gonez+ghalfz)*0.175)>.02){
   Serial.print("Angle X: ");
   Serial.print(anglex);
   Serial.print(", Y: ");
-  Serial.println(angley);
-  //Serial.print(", Z: ");
-  //Serial.print(anglez);
+  Serial.print(angley);
+  Serial.print(", Z: ");
+  Serial.println(anglez);
 
-  fixedaccelx = a.acceleration.x*cos(totalanglex);
-  fixedaccely = a.acceleration.y*cos(totalangley);
- // fixedaccelz = a.acceleration.z*cos(anglez);
+  fixedaccelx = abs(a.acceleration.x) - abs(a.acceleration.x*cos(anglex));
+  fixedaccely = abs(a.acceleration.y) - abs(a.acceleration.y*cos(angley));
+  fixedaccelz = abs(a.acceleration.z) - abs(a.acceleration.z*cos(anglez));
   
   ahalfx = fixedaccelx; 
   ahalfy = fixedaccely; 
@@ -217,9 +220,12 @@ if (((gonez+ghalfz)*0.175)>.02){
   vriemanny = abs(voney+vhalfy)*0.175;
   velocityz = abs(ahalfz+aonez)*0.175;
   vriemannz = abs(vonez+vhalfz)*0.175;
-  distanceTravelledz = vriemannz;
-  distanceTravelledy = vriemanny;
-  distanceTravelledx = vriemannx;
+  distanceTravelledz = abs(vriemannz*cos(anglez));
+  distanceTravelledy = abs(vriemanny*cos(angley));
+  distanceTravelledx = abs(vriemannx*cos(anglex));
+  Actvelocityz = abs(velocityz*cos(anglez));
+  Actvelocityy = abs(velocityy*cos(angley));
+  Actvelocityx = abs(velocityx*cos(anglex));
 
   vhalfx = vriemannx;
   vhalfz = vriemannz;
@@ -237,8 +243,8 @@ if (((gonez+ghalfz)*0.175)>.02){
   Serial.print(velocityx);
   Serial.print(", Y: ");
   Serial.print(velocityy);
-  //Serial.print(", Z: ");
-  //Serial.print(velocityz);
+  Serial.print(", Z: ");
+  Serial.print(velocityz);
   Serial.println(" m/s");
 
    Serial.print("Displacement ");
@@ -246,8 +252,8 @@ if (((gonez+ghalfz)*0.175)>.02){
   Serial.print(distanceTravelledx);
   Serial.print(", Y: ");
   Serial.print(distanceTravelledy);
-  //Serial.print(", Z: ");
-  //Serial.print(distanceTravelledz);
+  Serial.print(", Z: ");
+  Serial.print(distanceTravelledz);
   Serial.println(" meters");
 
    Serial.print("Total Distance ");
@@ -255,17 +261,17 @@ if (((gonez+ghalfz)*0.175)>.02){
   Serial.print(TotaldistanceTravelledx);
   Serial.print(", Y: ");
   Serial.print(TotaldistanceTravelledy);
-  //Serial.print(", Z: ");
-  //Serial.print(TotaldistanceTravelledz);
+  Serial.print(", Z: ");
+  Serial.print(TotaldistanceTravelledz);
   Serial.print(" meters");
 
-   float distanceOnInterval = sqrt(pow(distanceTravelledx, 2) + pow(distanceTravelledy, 2));
-  if (distanceOnInterval > 0.07 ) {
-    finaldistance += sqrt(pow(distanceTravelledx, 2) + pow(distanceTravelledy, 2));
+   float distanceOnInterval = sqrt(pow(distanceTravelledx, 2) + pow(distanceTravelledy, 2) + pow(distanceTravelledz, 2));
+  if (distanceOnInterval > 0.1 ) {
+    finaldistance += sqrt(pow(distanceTravelledx, 2) + pow(distanceTravelledy, 2) + pow(distanceTravelledz, 2));
   }
   Serial.println("");
 Serial.print("Overall distance:");
-  Serial.print(finaldistance);
+  Serial.println(finaldistance);
 
   Serial.println("");
   delay(sampleinterval);
@@ -275,11 +281,13 @@ Serial.print("Overall distance:");
   aoney = fixedaccely;
   vonez = velocityz;
   aonez = fixedaccelz;
-  if (distanceTravelledx > 0.07){ 
+ // if (distanceTravelledx > 0.1){ 
   TotaldistanceTravelledx += distanceTravelledx;
-  }
-  if (distanceTravelledy > 0.07){
+  
+  if (distanceTravelledy > 0.01){
   TotaldistanceTravelledy += distanceTravelledy;
   }
- // TotaldistanceTravelledz += distanceTravelledz;
+  if (distanceTravelledz > 0.05){
+  TotaldistanceTravelledz += distanceTravelledz;
+}
 }
