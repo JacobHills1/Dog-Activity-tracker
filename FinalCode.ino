@@ -6,8 +6,8 @@
 #include <Wire.h>
 
 #ifndef APSSID
-#define APSSID "ESPap"
-#define APPSK "thereisnospoon"
+#define APSSID "DogTracker"
+#define APPSK "SavingGrace"
 #endif
 
 /* Set these to your desired credentials. */
